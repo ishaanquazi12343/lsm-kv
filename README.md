@@ -41,7 +41,7 @@ make bench
 ## Limitations (deliberate scope)
 
 - Single-threaded; no concurrent readers or writers.
-- WAL is flushed to the OS only when `sync_wal` is set and is never `fsync`ed, so a power loss or machine crash can lose recent writes. A process crash after an `fflush` is covered by the replay test.
+- WAL is flushed to the OS only when `sync_wal` is set and is never `fsync`ed, so a power loss or machine crash can lose recent writes. Reopen-and-replay and a torn WAL tail are tested; real crash or power-loss injection testing was not done.
 - No checksums on WAL records or SSTables, so corruption (as opposed to truncation) is not detected.
 - Compaction is "merge everything" held in memory, not leveled or size-tiered, and it blocks.
 - No range scans or iterators yet; keys and values are strings.
